@@ -157,7 +157,15 @@ def search_spotify(client_id: str, client_secret: str, tracks: list,
 # ═══════════════════════════════════════════════════════════════════════════════
 class SpotifyFinderGUI:
     def __init__(self):
-        self.root = tk.Tk()
+        # 이미 Tk 루트가 있으면 Toplevel, 없으면 Tk 생성 (단일 EXE 빌드 호환)
+        try:
+            existing = tk._default_root
+            if existing and existing.winfo_exists():
+                self.root = tk.Toplevel()
+            else:
+                self.root = tk.Tk()
+        except Exception:
+            self.root = tk.Tk()
         self.root.title("🎵 Spotify URL Finder")
         self.root.geometry("960x750")
         self.root.configure(bg=_C["bg"])

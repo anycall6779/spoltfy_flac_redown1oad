@@ -1196,14 +1196,14 @@ class FlacCheckerGUI:
         self._run_spotify_finder_app()
 
     def _run_spotify_finder_app(self):
-        """별도의 Python 서브프로세스로 spotify_finder.py를 실행합니다."""
-        import subprocess
-        script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spotify_finder.py")
-        if os.path.exists(script_path):
-            subprocess.Popen([sys.executable, script_path])
-        else:
+        """spotify_finder 모듈을 직접 import하여 새 창으로 실행합니다."""
+        try:
+            import spotify_finder
+            app = spotify_finder.SpotifyFinderGUI()
+            # 메인 루프는 이미 돌고 있으므로 별도 mainloop 불요
+        except Exception as e:
             from tkinter import messagebox
-            messagebox.showerror("실행 오류", f"다음 스크립트를 찾을 수 없습니다:\n{script_path}")
+            messagebox.showerror("실행 오류", f"Spotify Finder를 실행할 수 없습니다:\n{e}")
 
     def run(self):
         self.root.mainloop()
