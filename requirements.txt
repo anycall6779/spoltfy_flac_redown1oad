@@ -1,0 +1,5 @@
+mutagen
+numpy
+scipy
+soundfile
+spotipy
